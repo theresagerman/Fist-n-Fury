@@ -1,0 +1,397 @@
+:root {
+      color-scheme: dark;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #f7f7f7;
+      background: #050505;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #050505;
+    }
+
+    .game-screen {
+      height: 100vh;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 300px) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: stretch;
+      background: var(--stage-background, #050505);
+      transition: background 400ms ease;
+    }
+
+    .player-side {
+      min-width: 0;
+      grid-row: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px 12px;
+      text-align: center;
+    }
+
+    .player-side::before {
+      position: absolute;
+      inset: 12% 5%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, var(--fighter-color, #f70) 0%, transparent 68%);
+      content: "";
+      opacity: 0.32;
+      filter: blur(26px);
+    }
+
+    .player-side > * {
+      position: relative;
+    }
+
+    .player-type {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 2rem);
+      text-shadow: 2px 3px #000;
+    }
+
+    .player-character {
+      margin: 0;
+      font-size: clamp(8rem, 19vw, 17rem);
+      line-height: 1.1;
+      filter: drop-shadow(0 12px 8px #000);
+      transform-origin: center bottom;
+    }
+
+    .player-character.is-image {
+      width: min(100%, 280px);
+      height: min(52vh, 460px);
+      padding-bottom: 28px;
+      display: grid;
+      place-items: end center;
+    }
+
+    .player-portrait {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .player-name {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.4vw, 2.25rem);
+      text-shadow: 2px 3px #000;
+    }
+
+    .selection-status {
+      min-height: 1.2em;
+      margin: 8px 0 0;
+      color: #ffd064;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-shadow: 0 2px 4px #000;
+    }
+
+    .unselect-button {
+      margin-top: 8px;
+      padding: 5px 10px;
+      border: 1px solid #777;
+      background: #252525;
+      color: #ddd;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.75rem;
+    }
+
+    .unselect-button:hover {
+      border-color: #ffd064;
+      color: #ffd064;
+    }
+
+    .unselect-button[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+
+    .player-side-right .player-character {
+      transform: scaleX(-1);
+    }
+
+    .training-panel {
+      z-index: 1;
+      grid-row: 1;
+      width: min(100%, 260px);
+      justify-self: center;
+      align-self: center;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #1b1b1b;
+      box-shadow: 0 0 36px #0008;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 4px 0 18px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      text-underline-offset: 5px;
+    }
+
+    .map-selection {
+      width: 100%;
+      margin: 0;
+    }
+
+    .stage-picker {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) 24px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .arrow-button {
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.2rem;
+    }
+
+    .arrow-button:hover {
+      color: #ffd064;
+    }
+
+    .stage-card {
+      min-height: 132px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 6px solid #f5f5f5;
+      background: var(--stage-preview, #333);
+    }
+
+    #stage-name {
+      padding: 5px 16px;
+      background: #0009;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      text-shadow: 0 2px 5px #000;
+    }
+
+    .round-time {
+      margin: 12px 0 0;
+      font-size: 1.1rem;
+    }
+
+    .round-time strong {
+      margin-left: 8px;
+    }
+
+    .player-tabs {
+      width: fit-content;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, 52px);
+      gap: 6px;
+    }
+
+    .player-tab {
+      padding: 5px;
+      border: 1px solid #666;
+      background: #292929;
+      color: #ddd;
+      font: inherit;
+      font-size: 0.75rem;
+    }
+
+    .player-tab[aria-current="step"] {
+      border-color: #fff;
+      background: #555;
+      color: #fff;
+      box-shadow: inset 0 0 0 1px #fff;
+    }
+
+    .roster {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      margin-top: -100px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow-x: auto;
+      background: #333;
+    }
+
+    .fighter {
+      position: relative;
+      width: 180px;
+      flex: 0 0 180px;
+      aspect-ratio: 1;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      border: 3px solid #f4f4f4;
+      border-radius: 4px;
+      background: var(--fighter-color);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .fighter[data-player="baira"] {
+      --fighter-color: #5b7598;
+    }
+
+    .fighter[data-player="gio"] {
+      --fighter-color: #2673c5;
+    }
+
+    .fighter[data-player="theresa"] {
+      --fighter-color: #8065a2;
+    }
+
+    .fighter:hover {
+      transform: scale(1.06);
+    }
+
+    .fighter[aria-pressed="true"] {
+      box-shadow: 0 0 0 3px #ffd064, 0 0 18px #ffd06499;
+    }
+
+    .fighter-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .fighter-name {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      max-width: 90%;
+      overflow: hidden;
+      color: #fff;
+      font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+      font-weight: 700;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px #000;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .player-marker {
+      position: absolute;
+      z-index: 2;
+      top: -8px;
+      left: -8px;
+      padding: 2px 4px;
+      border: 2px solid #050505;
+      border-radius: 4px;
+      background: #050505;
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 900;
+    }
+
+    .player-marker[data-slot="p2"] {
+      top: auto;
+      right: -8px;
+      bottom: -8px;
+      left: auto;
+    }
+
+    .player-marker[hidden] {
+      display: none;
+    }
+
+    .selection-hint {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      color: #aaa;
+      font-size: 0.8rem;
+    }
+
+    .selection-hint.fight-ready {
+      color: #ffd064;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 14px #f80, 0 3px #000;
+    }
+
+    @media (max-width: 760px) {
+      .game-screen {
+        height: auto;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+      }
+
+      .training-panel {
+        min-height: auto;
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: min(100%, 300px);
+        justify-self: center;
+      }
+
+      .player-side {
+        min-height: 240px;
+        grid-row: 2;
+      }
+
+      .roster {
+        grid-row: 3;
+        margin-top: 0;
+        justify-content: flex-start;
+      }
+
+      .fighter {
+        width: clamp(110px, 28vw, 160px);
+        flex-basis: clamp(110px, 28vw, 160px);
+      }
+
+      .player-character {
+        font-size: clamp(5rem, 18vw, 9rem);
+      }
+
+      .player-character.is-image {
+        height: min(34vh, 280px);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .training-panel {
+        padding: 20px 14px;
+      }
+
+      .player-side {
+        min-height: 190px;
+      }
+
+      .fighter-name {
+        font-size: 0.55rem;
+      }
+
+      .player-character.is-image {
+        height: min(26vh, 200px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
