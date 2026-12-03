@@ -1,0 +1,192 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #3f4656;
+  font-family: "Press Start 2P", ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ink);
+}
+
+#root {
+  height: 100%;
+}
+
+:root {
+  --panel: #b4b3a7;
+  --ink: #3f4656;
+  --accent: #828c92;
+  --hi: #7b575e;
+  --bgb: 1;
+  --shadow: #3f4656;
+}
+
+body.dark {
+  --panel: #3f4656;
+  --ink: #b4b3a7;
+  --accent: #7b575e;
+  --hi: #a0a6a7;
+  --bgb: 0.45;
+  --shadow: #000;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: url("../public/background.jpg") center / cover no-repeat;
+  image-rendering: pixelated;
+  filter: brightness(var(--bgb));
+  transition: filter 0.4s;
+}
+
+.ui {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(92vw, 420px);
+}
+
+.screen.on {
+  display: flex;
+  animation: pop 0.18s steps(4);
+}
+
+@keyframes pop {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 7vw, 34px);
+  line-height: 1.5;
+  white-space: nowrap;
+  text-align: center;
+  color: #fff;
+  text-shadow:
+    4px 4px 0 var(--shadow),
+    -2px -2px 0 var(--shadow),
+    2px -2px 0 var(--shadow),
+    -2px 2px 0 var(--shadow);
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.panel {
+  background: var(--panel);
+  padding: 26px 22px;
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.btn {
+  position: relative;
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  padding: 16px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--hi);
+  color: #fff;
+  outline: none;
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  content: "\25B6";
+  position: absolute;
+  left: 10px;
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: var(--panel);
+  border: 4px solid var(--ink);
+  margin: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 26px;
+  background: var(--accent);
+  border: 4px solid var(--ink);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  background: var(--accent);
+  border: 4px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.sw {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sw b {
+  display: inline-block;
+  width: 54px;
+  padding: 6px 0;
+  background: var(--accent);
+  color: #fff;
+  border: 3px solid var(--ink);
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.on { animation: none; }
+}

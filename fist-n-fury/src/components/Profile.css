@@ -1,0 +1,50 @@
+.profile-screen {
+  --slate: #3f4656;
+  --sand: #b4b3a7;
+  --mauve: #7b575e;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #050505 var(--profile-bg) center / cover no-repeat;
+  color: var(--sand);
+  font-family: "Press Start 2P", Arial, Helvetica, sans-serif;
+}
+
+.profile-screen.bg-theresa { --profile-bg: url("../assets/Theresa_bg.jpg"); }
+.profile-screen.bg-theo    { --profile-bg: url("../assets/Theo_bg.jpg"); }
+.profile-screen.bg-baira   { --profile-bg: url("../assets/Baira_bg.jpg"); }
+.profile-screen.bg-geo     { --profile-bg: url("../assets/Geo_bg.jpg"); }
+
+.profile-nav-btn {
+  position: fixed;
+  top: 50%;
+  z-index: 5;
+  padding: 8px 10px;
+  border: 2px solid var(--sand);
+  background: var(--slate);
+  color: var(--sand);
+  font: inherit;
+  font-size: 0.5rem;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 3px 3px 0 #000a;
+}
+.nav-left  { left: 2vw; }
+.nav-right { right: 2vw; }
+
+.profile-nav-btn:hover { background: var(--mauve); color: #fff; }
+.profile-nav-btn:active {
+  transform: translateY(-50%) translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000a;
+}
+
+.profile-screen::before {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #3f4656; 
+}
+
+@media (max-width: 760px) {
+  .profile-nav-btn { padding: 6px 8px; font-size: 0.45rem; }
+}
