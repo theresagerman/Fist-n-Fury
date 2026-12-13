@@ -1,19 +1,33 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
+import Login from './pages/Login';
 import CharacterSelect from './components/CharacterSelect';
 import './components/CharacterSelect.css';
 import Profile from './components/Profile';
+import Fightscene from './components/Fightscene';
+import './components/Fightscene.css';
+import { GameProvider } from "./pages/GameContext";
 
+// Blocks a page until Player 1 and Player 2 are both logged in
+function Protected({ children }) {
+  const players = JSON.parse(localStorage.getItem('players') || 'null');
+  if (!players || !players.p1 || !players.p2) return <Navigate to="/" replace />;
+  return children;
+}
 
 export default function App() {
+    console.log({ Home, Login, CharacterSelect, Profile, Fightscene, GameProvider });
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/character-select" element={<CharacterSelect />} />
-        <Route path="/profile" element={<Profile />} />
-
-      </Routes>
-    </BrowserRouter>
+    <GameProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/character-select" element={<Protected><CharacterSelect /></Protected>} />
+          <Route path="/fight" element={<Fightscene />} />
+          <Route path="/profile" element={<Profile />} />
+        </Routes>
+      </BrowserRouter>
+    </GameProvider>
   );
 }

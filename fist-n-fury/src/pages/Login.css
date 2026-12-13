@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+:root {
+  --slate: #3f4656;
+  --mist: #a0a6a7;
+  --steel: #828c92;
+  --sand: #b4b3a7;
+  --mauve: #7b575e;
+}
+
+.login-page {
+  min-height: 100vh;
+  background: var(--slate);
+  color: var(--sand);
+  font-family: "Press Start 2P", monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.login-page h1 {
+  font-size: clamp(20px, 4vw, 32px);
+  margin: 0;
+  color: var(--sand);
+}
+
+.login-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.login-card {
+  width: 300px;
+  background: var(--steel);
+  border: 4px solid var(--mist);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--slate);
+}
+
+.login-card h2 { font-size: 14px; margin: 0; }
+.login-sub { font-size: 10px; margin: 0 0 8px; color: var(--slate); }
+.login-card label { font-size: 10px; }
+
+.login-card input {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 10px;
+  border: 3px solid var(--slate);
+  background: var(--sand);
+  color: var(--slate);
+  outline: none;
+}
+.login-card input:focus { border-color: var(--mauve); }
+
+.login-card button {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 12px;
+  margin-top: 8px;
+  background: var(--mauve);
+  color: var(--sand);
+  border: 3px solid var(--slate);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #2f3745;
+}
+
+.login-card button:hover:not(:disabled) { background: var(--slate); }
+.login-card button:disabled { opacity: 0.6; cursor: wait; }
+
+
+
+.login-card {
+  border: 4px solid #a9b0b5;
+  box-shadow: 6px 6px 0 #2f3745;
+}
+
+.login-card .login-link {
+  background: none;
+  border: none;
+  color: var(--slate);
+  text-decoration: underline;
+  font-size: 9px;
+  margin-top: 0;
+}
+
+.login-error { font-size: 9px; color: var(--mauve); margin: 0; background: var(--sand); padding: 6px; }
+
+.login-ok {
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 8px;
+  background: var(--sand);
+  color: var(--slate);
+  word-break: break-all;
+}
+
+.login-continue {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 14px 28px;
+  background: var(--mauve);
+  color: var(--sand);
+  border: 3px solid var(--mist);
+  cursor: pointer;
+}
+.login-continue:hover { background: var(--steel); }

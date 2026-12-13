@@ -1,13 +1,42 @@
 import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react'; // useEffect is needed by Typewriter
 import "./Profile.css";
+
+// NEW: types `text` one letter at a time, followed by a blinking cursor.
+// Props: text = the string to type, speed = milliseconds per letter.
+function Typewriter({ text, speed = 120 }) {
+  const [shown, setShown] = useState(""); // the part of the text typed so far
+
+  useEffect(() => {
+    setShown(""); // start empty every time `text` changes (new fighter)
+    let i = 0;
+
+    // every `speed` ms, reveal one more letter
+    const timer = setInterval(() => {
+      i++;
+      setShown(text.slice(0, i));
+      if (i >= text.length) clearInterval(timer); // stop when the name is complete
+    }, speed);
+
+    // cleanup: cancel the timer if the fighter changes mid-typing,
+    // so two names never type at the same time
+    return () => clearInterval(timer);
+  }, [text, speed]);
+
+  return (
+    <>
+      {shown}
+      <span className="cursor">_</span>
+    </>
+  );
+}
 
 export const ALL_FIGHTERS = [
   {
-    name: "Theresa",             
-    role: "SPEED",              
-    roleClass: "speed",           
-    bgClass: "bg-theresa",     
+    name: "Theresa",
+    role: "SPEED",
+    roleClass: "speed",
+    bgClass: "bg-theresa",
     stats: { speed: 60, attack: 40, heavyAttack: 25, health: 35, energy: 40 },
     ability: { name: "Dash Dodge", description: "20% chance to dodge an incoming attack" },
     tip: "Fast and agile, hits quickly and can dodge hits",
@@ -52,6 +81,9 @@ const STAT_LABELS = [
 const fmt = (v) => `${v > 0 ? "+" : ""}${v}%`;
 const toWidth = (v) => `${Math.min(100, v)}%`;
 
+// NEW: typing speed in milliseconds per letter (lower = faster)
+const TYPE_SPEED = 120;
+
 export default function Profile() {
   const navigate = useNavigate();
 
@@ -60,10 +92,10 @@ export default function Profile() {
   const fighter = ALL_FIGHTERS[index];
   const { name, role, roleClass = "", bgClass, stats, tip } = fighter;
 
-  //  first one (0) fighter  , wrap around to the last one.
+  // first fighter (0): go back to the last one
   const goPrev = () => setIndex((i) => (i === 0 ? ALL_FIGHTERS.length - 1 : i - 1));
-  
-  // last one figther, wrap around to the first one (0).
+
+  // last fighter: wrap around to the first one (0)
   const goNext = () => setIndex((i) => (i === ALL_FIGHTERS.length - 1 ? 0 : i + 1));
 
   const goBack = () => navigate('/');
@@ -91,7 +123,12 @@ export default function Profile() {
         <div className="profile-id">
           <div>
             <p className="profile-label">Fighter</p>
-            <h2 className="profile-name">{name}</h2>
+
+            {/* NEW: the name is typed out letter by letter.
+                When `name` changes (next/prev fighter), it types again from scratch. */}
+            <h2 className="profile-name">
+              <Typewriter text={name} speed={TYPE_SPEED} />
+            </h2>
           </div>
           <div className="profile-role">
             <p className="profile-label">Role</p>

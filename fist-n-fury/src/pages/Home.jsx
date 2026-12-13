@@ -6,7 +6,7 @@ export default function Home() {
   const navigate = useNavigate();
   const [screen, setScreen] = useState('menu');
   const [dark, setDark] = useState(() => localStorage.getItem('dark') === 'true');
-  const [music, setMusic] = useState(50);
+  const [music, setMusic] = useState(50); 
 
   const bgm = useRef(null);
 
@@ -59,25 +59,27 @@ useEffect(() => {
 
 
 
-          {screen === 'leaderboard' && (
-            <section className="screen panel on">
-              <h2>Leaderboard</h2>
-              {[...players]
-              .sort((a, b) => b.wins - a.wins || a.losses - b.losses)
-              .map((p, i) => {
-              const total = p.wins + p.losses;
-              const rate = total === 0 ? 0 : Math.round((p.wins / total) * 100);
+        {screen === 'leaderboard' && (
+          <section className="screen panel on">
+            <h2>Leaderboard</h2>
+            {players.length === 0 && <p>No matches played yet.</p>}
+            {[...players]
+            .sort((a, b) => b.wins - a.wins || a.losses - b.losses)
+            .map((p, i) => {
+            const total = p.wins + p.losses;
+            const rate = total === 0 ? 0 : Math.round((p.wins / total) * 100);
             return (
-              <div className={`row rank rank-${i + 1}`} key={p.name}>
-              <label>{['🥇', '🥈', '🥉'][i] || ''} {i + 1}. {p.name}</label>
-              <span>{p.wins}W / {p.losses}L ({rate}%)</span>
-              </div>
+            <div className={`row rank rank-${i + 1}`} key={p.username + p.character}>
+            <label>
+              {['🥇', '🥈', '🥉'][i] || ''} {i + 1}. {p.username} ({p.character})
+            </label>
+            <span>{p.wins}W / {p.losses}L ({rate}%)</span>
+            </div>
             );
             })}
-              {back('menu')}
-            </section>
-        )}
-
+            {back('menu')}
+          </section>
+      )}
 
         {screen === 'settings' && (
           <section className="screen panel on">

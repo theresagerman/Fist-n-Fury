@@ -1,19 +1,152 @@
 .profile-screen {
   --slate: #3f4656;
+  --mist: #a0a6a7;
+  --steel: #dfd5d7;
   --sand: #b4b3a7;
   --mauve: #7b575e;
 
   box-sizing: border-box;
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 4vh 3vw 4vh 23vw;
   background: #050505 var(--profile-bg) center / cover no-repeat;
   color: var(--sand);
   font-family: "Press Start 2P", Arial, Helvetica, sans-serif;
 }
 
-.profile-screen.bg-theresa { --profile-bg: url("../assets/Theresa_bg.jpg"); }
-.profile-screen.bg-theo    { --profile-bg: url("../assets/Theo_bg.jpg"); }
-.profile-screen.bg-baira   { --profile-bg: url("../assets/Baira_bg.jpg"); }
-.profile-screen.bg-geo     { --profile-bg: url("../assets/Geo_bg.jpg"); }
+.profile-screen.bg-theresa { --profile-bg: url("../assets/THERESA.jpg"); }
+.profile-screen.bg-theo    { --profile-bg: url("../assets/THEO.jpg"); }
+.profile-screen.bg-baira   { --profile-bg: url("../assets/BAIRA.jpg"); }
+.profile-screen.bg-geo     { --profile-bg: url("../assets/GEO.jpg"); }
+
+.profile-card {
+  width: min(100%, 400px);
+  margin-top: 6vh;
+  padding: 18px 20px 14px;
+  border: 3px solid var(--sand);
+  background: rgba(63, 70, 86, 0.5);
+  backdrop-filter: blur(1px);
+  box-shadow: 8px 8px 0 #000a;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--steel);
+}
+
+.profile-title {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
+  text-shadow: 2px 3px 0 #000;
+}
+
+.profile-id {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #0c0c0f55;
+}
+
+.profile-label {
+  margin: 0 0 6px;
+  color: var(--mist);
+  font-size: 0.5rem;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  text-shadow: 2px 3px 0 var(--slate);
+
+  /* NEW: reserves the height of one line so the card doesn't jump
+     while the name is still being typed */
+  min-height: 1.3em;
+}
+
+.profile-role-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 2px solid var(--sand);
+  background: var(--mauve);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+.profile-role-badge.speed     { background: #f7e3df; }
+.profile-role-badge.technical { background: #4a6aa0; }
+.profile-role-badge.balanced  { background: #5a8078; }
+.profile-role-badge.tank      { background: #6a5a8a; }
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  background: #0c0c0f55;
+}
+
+.profile-bars {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  list-style: none;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 6px;
+  font-size: 0.5rem;
+}
+.bar-track {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 10px;
+  border: 1px solid var(--steel);
+  background: #0c0c0f;
+}
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--sand);
+}
+.bar-value { color: var(--sand); }
+.bar-label { color: var(--mist); }
+
+.profile-tip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--steel);
+  color: var(--mist);
+  font-size: 0.5rem;
+  line-height: 1.7;
+}
+
+.profile-back {
+  position: fixed;
+  top: 5vh;
+  left: 3vw;
+  z-index: 5;
+  padding: 8px 12px;
+  border: 2px solid var(--sand);
+  background: var(--slate);
+  color: var(--sand);
+  font: inherit;
+  font-size: 0.5rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #000a;
+}
+.profile-back:hover  { background: var(--mauve); color: #fff; }
+.profile-back:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000a; }
 
 .profile-nav-btn {
   position: fixed;
@@ -29,6 +162,7 @@
   transform: translateY(-50%);
   box-shadow: 3px 3px 0 #000a;
 }
+
 .nav-left  { left: 2vw; }
 .nav-right { right: 2vw; }
 
@@ -38,13 +172,24 @@
   box-shadow: 1px 1px 0 #000a;
 }
 
-.profile-screen::before {
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-color: #3f4656; 
+/* NEW: the blinking cursor shown after the typed name */
+.cursor {
+  margin-left: 2px;
+  animation: blink 0.7s steps(1) infinite; /* steps(1) = hard on/off blink */
+}
+
+.profile-screen {
+  width: 100%;
+  /* keep the rest of your existing rules */
+} 
+
+/* NEW: hides the cursor for half of each cycle */
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 @media (max-width: 760px) {
+  .profile-screen { padding: 3vh 4vw; justify-content: center; }
+  .profile-card { margin-top: 0; } /* FIXED: was .profile-panel, which doesn't exist */
   .profile-nav-btn { padding: 6px 8px; font-size: 0.45rem; }
 }
