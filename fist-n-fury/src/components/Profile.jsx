@@ -1,25 +1,20 @@
 import { useNavigate } from 'react-router-dom';
-import { useState, useEffect } from 'react'; // useEffect is needed by Typewriter
+import { useState, useEffect } from 'react'; 
 import "./Profile.css";
 
-// NEW: types `text` one letter at a time, followed by a blinking cursor.
-// Props: text = the string to type, speed = milliseconds per letter.
 function Typewriter({ text, speed = 120 }) {
-  const [shown, setShown] = useState(""); // the part of the text typed so far
+  const [shown, setShown] = useState(""); 
 
   useEffect(() => {
-    setShown(""); // start empty every time `text` changes (new fighter)
+    setShown(""); 
     let i = 0;
 
-    // every `speed` ms, reveal one more letter
     const timer = setInterval(() => {
       i++;
       setShown(text.slice(0, i));
-      if (i >= text.length) clearInterval(timer); // stop when the name is complete
+      if (i >= text.length) clearInterval(timer); 
     }, speed);
 
-    // cleanup: cancel the timer if the fighter changes mid-typing,
-    // so two names never type at the same time
     return () => clearInterval(timer);
   }, [text, speed]);
 
@@ -38,8 +33,6 @@ export const ALL_FIGHTERS = [
     roleClass: "speed",
     bgClass: "bg-theresa",
     stats: { speed: 60, attack: 40, heavyAttack: 25, health: 35, energy: 40 },
-    ability: { name: "Dash Dodge", description: "20% chance to dodge an incoming attack" },
-    tip: "Fast and agile, hits quickly and can dodge hits",
   },
   {
     name: "Theo",
@@ -47,8 +40,6 @@ export const ALL_FIGHTERS = [
     roleClass: "technical",
     bgClass: "bg-theo",
     stats: { speed: 35, attack: 30, heavyAttack: 30, health: 30, energy: 75 },
-    ability: { name: "Overcharge", description: "Special moves cost less energy" },
-    tip: "Energy fighter: recovers energy faster, so he can use more special moves",
   },
   {
     name: "Baira",
@@ -56,8 +47,6 @@ export const ALL_FIGHTERS = [
     roleClass: "balanced",
     bgClass: "bg-baira",
     stats: { speed: 40, attack: 40, heavyAttack: 40, health: 40, energy: 40 },
-    ability: { name: "Clutch", description: "Deals 25% more damage when health is below 30%" },
-    tip: "All-rounder: no weakness, and hits harder when it counts",
   },
   {
     name: "Geo",
@@ -65,8 +54,6 @@ export const ALL_FIGHTERS = [
     roleClass: "tank",
     bgClass: "bg-geo",
     stats: { speed: 15, attack: 35, heavyAttack: 60, health: 70, energy: 20 },
-    ability: { name: "Iron Skin", description: "Takes 15% less damage while blocking" },
-    tip: "Heavy hitter with big health, but slow",
   },
 ];
 
@@ -81,7 +68,6 @@ const STAT_LABELS = [
 const fmt = (v) => `${v > 0 ? "+" : ""}${v}%`;
 const toWidth = (v) => `${Math.min(100, v)}%`;
 
-// NEW: typing speed in milliseconds per letter (lower = faster)
 const TYPE_SPEED = 120;
 
 export default function Profile() {
@@ -92,13 +78,11 @@ export default function Profile() {
   const fighter = ALL_FIGHTERS[index];
   const { name, role, roleClass = "", bgClass, stats, tip } = fighter;
 
-  // first fighter (0): go back to the last one
   const goPrev = () => setIndex((i) => (i === 0 ? ALL_FIGHTERS.length - 1 : i - 1));
 
-  // last fighter: wrap around to the first one (0)
   const goNext = () => setIndex((i) => (i === ALL_FIGHTERS.length - 1 ? 0 : i + 1));
 
-  const goBack = () => navigate('/');
+  const goBack = () => navigate('/home');
 
   return (
     <main className={`profile-screen ${bgClass}`}>
@@ -124,8 +108,6 @@ export default function Profile() {
           <div>
             <p className="profile-label">Fighter</p>
 
-            {/* NEW: the name is typed out letter by letter.
-                When `name` changes (next/prev fighter), it types again from scratch. */}
             <h2 className="profile-name">
               <Typewriter text={name} speed={TYPE_SPEED} />
             </h2>
@@ -152,8 +134,6 @@ export default function Profile() {
             ))}
           </ul>
         </div>
-
-        <p className="profile-tip">{tip}</p>
       </section>
 
       <button

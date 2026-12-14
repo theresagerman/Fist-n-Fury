@@ -1,37 +1,24 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../index.css';
+import { useGame } from './GameContext';
+import PlayerCorner from '../components/PlayerCorner';
+import './Home.css';
 
 export default function Home() {
   const navigate = useNavigate();
+  const { music, setMusic } = useGame();
   const [screen, setScreen] = useState('menu');
   const [dark, setDark] = useState(() => localStorage.getItem('dark') === 'true');
-  const [music, setMusic] = useState(50); 
-
-  const bgm = useRef(null);
+  const [players, setPlayers] = useState([]);
 
   useEffect(() => {
-    bgm.current = new Audio('/start-up menu.mp3');
-    bgm.current.loop = true;
-    return () => bgm.current.pause();
-  }, []);
-
-  useEffect(() => {
-    if (bgm.current) bgm.current.volume = music / 100;
-  }, [music]);
-
-  const startMusic = () => bgm.current.play().catch(() => {});
-
-const [players, setPlayers] = useState([]);
-
-useEffect(() => {
-  if (screen === 'leaderboard') {
-    fetch('http://localhost:5000/api/leaderboard')
-      .then((res) => res.json())
-      .then((data) => setPlayers(data))
-      .catch(() => setPlayers([]));
-  }
-}, [screen]);
+    if (screen === 'leaderboard') {
+      fetch('http://localhost:5000/api/leaderboard')
+        .then((res) => res.json())
+        .then((data) => setPlayers(data))
+        .catch(() => setPlayers([]));
+    }
+  }, [screen]);
 
   useEffect(() => {
     document.body.classList.toggle('dark', dark);
@@ -43,9 +30,13 @@ useEffect(() => {
   );
 
   return (
-    <div className="stage" onClick={startMusic}>
+    <div className="stage">
       <div className="bg"></div>
-      <main className="ui">
+
+      <PlayerCorner slot="p1" />
+      <PlayerCorner slot="p2" />
+      
+       <main className="ui">
 
         {screen === 'menu' && (
           <section className="screen on">
@@ -57,29 +48,50 @@ useEffect(() => {
           </section>
         )}
 
-
-
         {screen === 'leaderboard' && (
-          <section className="screen panel on">
-            <h2>Leaderboard</h2>
-            {players.length === 0 && <p>No matches played yet.</p>}
-            {[...players]
-            .sort((a, b) => b.wins - a.wins || a.losses - b.losses)
-            .map((p, i) => {
-            const total = p.wins + p.losses;
-            const rate = total === 0 ? 0 : Math.round((p.wins / total) * 100);
-            return (
-            <div className={`row rank rank-${i + 1}`} key={p.username + p.character}>
-            <label>
-              {['🥇', '🥈', '🥉'][i] || ''} {i + 1}. {p.username} ({p.character})
-            </label>
-            <span>{p.wins}W / {p.losses}L ({rate}%)</span>
+          <section className="screen panel on lb-panel">
+            <h2 className="lb-title">🏆 LEADERBOARD</h2>
+
+            {players.length === 0 && <p className="lb-empty">No matches played yet.</p>}
+
+            <div className="lb-list">
+              {[...players]
+                .sort((a, b) => b.wins - a.wins || a.losses - b.losses)
+                .map((p, i) => {
+                  const total = p.wins + p.losses;
+                  const rate = total === 0 ? 0 : Math.round((p.wins / total) * 100);
+                  const name = p.username.split('@')[0];
+
+                  return (
+                    <div className={`lb-card lb-rank-${i + 1}`} key={p.username}>
+                      <div className="lb-badge">
+                        {['🥇', '🥈', '🥉'][i] || i + 1}
+                      </div>
+
+                      <div className="lb-info">
+                        <div className="lb-name">{name}</div>
+                        {p.character && <div className="lb-char">{p.character}</div>}
+                        <div className="lb-bar">
+                          <div className="lb-bar-fill" style={{ width: `${rate}%` }} />
+                        </div>
+                      </div>
+
+                      <div className="lb-stats">
+                        <div className="lb-record">
+                          <span className="lb-w">{p.wins}W</span>
+                          <span className="lb-sep"> / </span>
+                          <span className="lb-l">{p.losses}L</span>
+                        </div>
+                        <div className="lb-rate">{rate}%</div>
+                      </div>
+                    </div>
+                  );
+                })}
             </div>
-            );
-            })}
+
             {back('menu')}
           </section>
-      )}
+        )}
 
         {screen === 'settings' && (
           <section className="screen panel on">
