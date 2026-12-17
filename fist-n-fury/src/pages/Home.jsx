@@ -10,6 +10,7 @@ export default function Home() {
   const [screen, setScreen] = useState('menu');
   const [dark, setDark] = useState(() => localStorage.getItem('dark') === 'true');
   const [players, setPlayers] = useState([]);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     if (screen === 'leaderboard') {
@@ -35,9 +36,8 @@ export default function Home() {
 
       <PlayerCorner slot="p1" />
       <PlayerCorner slot="p2" />
-      
-       <main className="ui">
 
+      <main className="ui">
         {screen === 'menu' && (
           <section className="screen on">
             <h1>FIST N FURY</h1>
@@ -49,48 +49,63 @@ export default function Home() {
         )}
 
         {screen === 'leaderboard' && (
-          <section className="screen panel on lb-panel">
-            <h2 className="lb-title">🏆 LEADERBOARD</h2>
-
-            {players.length === 0 && <p className="lb-empty">No matches played yet.</p>}
-
-            <div className="lb-list">
-              {[...players]
-                .sort((a, b) => b.wins - a.wins || a.losses - b.losses)
-                .map((p, i) => {
-                  const total = p.wins + p.losses;
-                  const rate = total === 0 ? 0 : Math.round((p.wins / total) * 100);
-                  const name = p.username.split('@')[0];
-
-                  return (
-                    <div className={`lb-card lb-rank-${i + 1}`} key={p.username}>
-                      <div className="lb-badge">
-                        {['🥇', '🥈', '🥉'][i] || i + 1}
-                      </div>
-
-                      <div className="lb-info">
-                        <div className="lb-name">{name}</div>
-                        {p.character && <div className="lb-char">{p.character}</div>}
-                        <div className="lb-bar">
-                          <div className="lb-bar-fill" style={{ width: `${rate}%` }} />
-                        </div>
-                      </div>
-
-                      <div className="lb-stats">
-                        <div className="lb-record">
-                          <span className="lb-w">{p.wins}W</span>
-                          <span className="lb-sep"> / </span>
-                          <span className="lb-l">{p.losses}L</span>
-                        </div>
-                        <div className="lb-rate">{rate}%</div>
-                      </div>
-                    </div>
-                  );
-                })}
+          <>
+            <div className="lb-back-wrap">
+              {back('menu')}
             </div>
 
-            {back('menu')}
-          </section>
+            <section className="screen panel on lb-panel">
+              <h2 className="lb-title">🏆 LEADERBOARD</h2>
+
+              {players.length === 0 && <p className="lb-empty">No matches played yet.</p>}
+
+              <div className="lb-list">
+                {[...players]
+                  .sort((a, b) => b.wins - a.wins || a.losses - b.losses)
+                  .slice(0, showAll ? players.length : 5)
+                  .map((p, i) => {
+                    const total = p.wins + p.losses;
+                    const rate = total === 0 ? 0 : Math.round((p.wins / total) * 100);
+                    const name = p.username.split('@')[0];
+
+                    return (
+                      <div className={`lb-card lb-rank-${i + 1}`} key={p.username}>
+                        <div className="lb-badge">
+                          {['🥇', '🥈', '🥉'][i] || i + 1}
+                        </div>
+
+                        <div className="lb-info">
+                          <div className="lb-name">{name}</div>
+                          {p.character && <div className="lb-char">{p.character}</div>}
+                          <div className="lb-bar">
+                            <div className="lb-bar-fill" style={{ width: `${rate}%` }} />
+                          </div>
+                        </div>
+
+                        <div className="lb-stats">
+                          <div className="lb-record">
+                            <span className="lb-w">{p.wins}W</span>
+                            <span className="lb-sep"> / </span>
+                            <span className="lb-l">{p.losses}L</span>
+                          </div>
+                          <div className="lb-rate">{rate}%</div>
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+
+              {players.length > 5 && (
+                <button
+                  type="button"
+                  className="lb-more-btn"
+                  onClick={() => setShowAll((prev) => !prev)}
+                >
+                  {showAll ? 'SHOW LESS ▲' : `SEE MORE (${players.length - 5}) ▼`}
+                </button>
+              )}
+            </section>
+          </>
         )}
 
         {screen === 'settings' && (
@@ -111,14 +126,13 @@ export default function Home() {
             <input
               type="range"
               min="0"
-              max="100"
+              max="50"
               value={music}
               onChange={(e) => setMusic(Number(e.target.value))}
             />
             {back('settings')}
           </section>
         )}
-
       </main>
     </div>
   );

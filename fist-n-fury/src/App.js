@@ -8,7 +8,7 @@ import Fightscene from './components/Fightscene';
 import './components/Fightscene.css';
 import { GameProvider } from "./pages/GameContext";
 
-// Blocks a page until Player 1 and Player 2 are both logged in
+
 function Protected({ children }) {
   const players = JSON.parse(localStorage.getItem('players') || 'null');
   if (!players || !players.p1 || !players.p2) return <Navigate to="/" replace />;
@@ -22,10 +22,10 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Login />} />
-          <Route path="/home" element={<Home />} />
+          <Route path="/home" element={<Protected><Home /></Protected>} />
+          <Route path="/profile" element={<Protected><Profile /></Protected>} />
           <Route path="/character-select" element={<Protected><CharacterSelect /></Protected>} />
-          <Route path="/fight" element={<Fightscene />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/fight" element={<Protected><Fightscene /></Protected>} />
         </Routes>
       </BrowserRouter>
     </GameProvider>

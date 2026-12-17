@@ -17,15 +17,13 @@ const STAGES = [
   { id: 'computer-lab', image: '/computer-lab.webp' },
 ];
 
-const ROUND_TIME = 60;
-
 export default function CharacterSelection() {
   const navigate = useNavigate();
   const { setP1, setP2 } = useGame();
 
   const [selections, setSelections] = useState({ p1: null, p2: null });
   const [highlighted, setHighlighted] = useState({ p1: 'baira', p2: 'geo' });
-  // 'p1' | 'p2' | null (null means both players have confirmed)
+
   const [activeSlot, setActiveSlot] = useState('p1');
   const [stageIndex, setStageIndex] = useState(0);
 
@@ -77,11 +75,9 @@ export default function CharacterSelection() {
   const handleStartFight = async () => {
     if (!isFightReady) return;
 
-    // shared context (e.g. "theo", "theresa")
     setP1(selections.p1);
     setP2(selections.p2);
 
-    // save the picks to the database
     const players = JSON.parse(localStorage.getItem('players') || 'null');
 
     let setupId = null;
@@ -109,7 +105,6 @@ export default function CharacterSelection() {
         p1: { id: selections.p1, ...FIGHTERS[selections.p1] },
         p2: { id: selections.p2, ...FIGHTERS[selections.p2] },
         stage: currentStage,
-        roundTime: ROUND_TIME,
       },
     });
   };
@@ -136,12 +131,11 @@ export default function CharacterSelection() {
       <button
         className="select-back-btn"
         type="button"
-        onClick={() => navigate('/')}
+        onClick={() => navigate('/home')}
       >
         &lt; Back
       </button>
 
-      {/* Player 1 Preview */}
       <section
         className="player-side player-side-left"
         id="p1-preview"
@@ -174,7 +168,6 @@ export default function CharacterSelection() {
         </div>
       </section>
 
-      {/* Center Stage & Fight Controls */}
       <section className="training-panel" aria-label="Training mode character select">
         <div className="map-selection">
           <div className="stage-picker" aria-label="Stage selection">
@@ -200,7 +193,6 @@ export default function CharacterSelection() {
               &gt;
             </button>
           </div>
-          <p className="round-time">Round Time:{ROUND_TIME}</p>
         </div>
 
         <div className="player-tabs" aria-label="Player pick order" aria-live="polite">
@@ -241,7 +233,6 @@ export default function CharacterSelection() {
         </button>
       </section>
 
-      {/* Player 2 Preview */}
       <section
         className="player-side player-side-right"
         id="p2-preview"
@@ -274,7 +265,6 @@ export default function CharacterSelection() {
         </div>
       </section>
 
-      {/* Roster */}
       <section className="roster" aria-label="Character roster">
         {Object.entries(FIGHTERS).map(([fighterId, fighter]) => {
           const isPressed =

@@ -43,7 +43,7 @@ body {
   align-items: center;
   justify-content: flex-start;
   overflow: hidden;
-  padding: 24px 12px;
+  padding: 1px 1px;
   text-align: center;
 }
 
@@ -86,10 +86,12 @@ body {
 
 .player-character.is-image {
   width: min(100%, 280px);
-  height: min(52vh, 460px);
-  padding-bottom: 28px;
+  height: calc(100dvh - var(--roster-h) - 130px); 
+  padding-bottom: none;
   display: grid;
   place-items: end center;
+  margin-top:auto;
+  min-height: 120px; 
 }
 
 .player-portrait {
@@ -146,6 +148,7 @@ body {
   background: var(--slate);
   box-shadow: 0 0 36px #0008;
   text-align: center;
+  margin-top: 30px;
 }
 
 h1 {
@@ -225,25 +228,13 @@ h1 {
   text-shadow: 0 2px 5px #000;
 }
 
-.round-time {
-  margin: 12px 0 0;
-  color: var(--sand);
-  font-size: 0.8rem;
-  white-space: nowrap;
-}
-
-.round-time p {
-  margin-left: 0;
-  font-size: 1rem;
-  vertical-align: middle;
-}
-
 .player-tabs {
   width: fit-content;
   margin-bottom: 8px;
   display: grid;
   grid-template-columns: repeat(2, 52px);
   gap: 6px;
+  margin-top: 14px;
 }
 
 .player-tab {
@@ -266,32 +257,29 @@ h1 {
   grid-column: 1 / -1;
   grid-row: 2;
   width: 100%;
-  margin-top: -80px;
-  padding: 8px;
+  padding: 14px 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  overflow-x: auto;
+  overflow-y: hidden;
   background: var(--slate);
   }
 
-
-.fighter {
+ .fighter {
   position: relative;
-  width: 170px;
-  flex: 0 0 160px;  
-  aspect-ratio: 1;
-  padding: 4px;
-  display: grid;
-  place-items: center;
+  width: 160px;
+  height: 180px;
+  flex: 0 0 160px;
+  padding: 0;
   border: 3px solid var(--sand);
   border-radius: 4px;
-  background: radial-gradient(circle at 50% 40%, #2a2a35 0%, #1a1a22 55%, #0c0c0f 100%);
+  background: transparent;
   color: var(--sand);
   cursor: pointer;
   font: inherit;
   transition: transform 120ms ease, box-shadow 120ms ease;
+  background: radial-gradient(circle at 50% 40%, #2a2a35 0%, #1a1a22 55%, #0c0c0f 100%);
 }
 
 .fighter:hover {
@@ -303,8 +291,11 @@ h1 {
 }
 
 .fighter-portrait {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 8px);
   object-fit: contain;
   object-position: center bottom;
 }
@@ -399,20 +390,28 @@ h1 {
 }
 
 @media (max-width: 760px) {
-  .game-screen {
-    height: auto;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto;
-    --tile: clamp(84px, min(24vh, 21vw), 170px);
-    --roster-h: calc(var(--tile) + 16px);
-  }
+ .game-screen {
+  --box-h: clamp(110px, 22vh, 190px);         
+  --box-w: calc(var(--box-h) * 0.9);
+  --roster-h: calc(var(--box-h) + 32px);
 
+  height: 100dvh;              
+  min-height: 0;               
+  overflow: hidden;        
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 300px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+  background: var(--stage-background, #050505);
+  transition: background 400ms ease;
+}
   .training-panel {
     min-height: auto;
     grid-column: 1 / -1;
     grid-row: 1;
     width: min(100%, 300px);
     justify-self: center;
+    align-self: end;
   }
 
   .player-side {
@@ -437,18 +436,12 @@ h1 {
     padding-bottom: 0;
     display: flex;
     align-items: flex-end;
-    height: min(42vh, 400px);  }
+    height: min(42vh, 400px); 
+    max-height: none; }
 }
 
 @media (max-width: 420px) {
-  .training-panel {
-    padding: 20px 14px;
-  }
-
-  .fighter-name {
-    font-size: 0.55rem;
-  }
-
+ 
 }
 
 @media (prefers-reduced-motion: reduce) {

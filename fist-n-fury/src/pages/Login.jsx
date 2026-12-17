@@ -5,13 +5,12 @@ import "./Login.css";
 const API = "http://localhost:5000";
 
 function PlayerCard({ label, user, onSuccess, onLogout }) {
-  const [mode, setMode] = useState("login"); // "login" | "register"
+  const [mode, setMode] = useState("login"); 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Already logged in: show who it is instead of the form
   if (user) {
     return (
       <div className="login-card">
@@ -28,7 +27,7 @@ function PlayerCard({ label, user, onSuccess, onLogout }) {
     setLoading(true);
     try {
       const route = mode === "login" ? "/api/login" : "/api/register";
-      // email is sent as the username (users table: id, username, password_hash)
+      
       const res = await fetch(API + route, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -92,7 +91,7 @@ export default function Login() {
   }
 
   function handleSuccess(slot, data) {
-    const current = readPlayers(); // always the latest saved players
+    const current = readPlayers(); 
     const other = slot === "p1" ? current.p2 : current.p1;
     if (other && other.email === data.email) {
       return "Use a different account from the other player.";

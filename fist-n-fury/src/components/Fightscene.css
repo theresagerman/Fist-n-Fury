@@ -1,3 +1,11 @@
+:root {
+  --slate: #3f4656;
+  --gray-light: #a0a6a7;
+  --gray-mid: #828c92;
+  --beige: #b4b3a7;
+  --maroon: #7b575e;
+}
+
 .arena,
 .arena * {
     box-sizing: border-box;
@@ -19,7 +27,9 @@ body.fight-body {
     height: 720px;
     overflow: hidden;
     transform-origin: center;
-    background: url("/public/background.jpg") -64px -172px / 1408px 792px no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 .health-display {
@@ -36,6 +46,27 @@ body.fight-body {
 
 .health-display--left { left: 24px; }
 .health-display--right { right: 24px; }
+
+.match-counter {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    transform: translateX(-50%);
+    color: white;
+    background: #252525;
+    font: bold 20px Arial, sans-serif;
+    white-space: nowrap;
+}
+
+.match-counter strong {
+    font-size: 22px;
+}
 
 .health-bar {
     height: 20px;
@@ -62,8 +93,6 @@ body.fight-body {
 }
 
 .character--second { left: 1032px; }
-.character.is-facing-left .attack-box { left: -60px; }
-
 .player-marker {
     position: absolute;
     bottom: 100px;
@@ -79,12 +108,8 @@ body.fight-body {
 .attack-box {
     display: none;
     position: absolute;
-    top: 110px;
-    left: 210px;
     z-index: 1;
-    width: 50px;
-    height: 60px;
-    transform: translateY(-30px);
+    visibility: hidden;
     border: 2px solid #ff3b30;
     background: rgb(255 59 48 / 25%);
     pointer-events: none;
@@ -110,3 +135,64 @@ body.fight-body {
     height: 100px;
     background: #252525;
 }
+
+.fighter.theo {
+  height: 300px;
+  width: auto;
+}
+
+.end-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.pixel-btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  min-width: 220px;
+  padding: 14px 24px;
+  border: 4px solid var(--slate);
+  border-radius: 0;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+}
+
+.pixel-btn--primary {
+  background: var(--maroon);
+  color: var(--beige);
+  box-shadow: 6px 6px 0 var(--slate);
+}
+.pixel-btn--primary:hover {
+  background: #8d676f;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--slate);
+}
+
+.pixel-btn--secondary {
+  background: var(--slate);
+  color: var(--gray-light);
+  border-color: var(--gray-mid);
+  box-shadow: 6px 6px 0 #272c37;
+}
+.pixel-btn--secondary:hover {
+  background: #4b5467;
+  color: var(--beige);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #272c37;
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.pixel-btn:focus-visible {
+  outline: 3px dashed var(--beige);
+  outline-offset: 4px;
+}
+

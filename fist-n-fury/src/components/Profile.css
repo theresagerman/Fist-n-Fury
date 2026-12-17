@@ -22,7 +22,7 @@
 
 .profile-card {
   width: min(100%, 400px);
-  margin-top: 6vh;
+  margin-top: 0;
   padding: 18px 20px 14px;
   border: 3px solid var(--sand);
   background: rgba(63, 70, 86, 0.5);
@@ -65,9 +65,6 @@
   margin: 0;
   font-size: clamp(1.1rem, 3vw, 1.6rem);
   text-shadow: 2px 3px 0 var(--slate);
-
-  /* NEW: reserves the height of one line so the card doesn't jump
-     while the name is still being typed */
   min-height: 1.3em;
 }
 
@@ -122,15 +119,6 @@
 .bar-value { color: var(--sand); }
 .bar-label { color: var(--mist); }
 
-.profile-tip {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 2px solid var(--steel);
-  color: var(--mist);
-  font-size: 0.5rem;
-  line-height: 1.7;
-}
-
 .profile-back {
   position: fixed;
   top: 5vh;
@@ -172,24 +160,21 @@
   box-shadow: 1px 1px 0 #000a;
 }
 
-/* NEW: the blinking cursor shown after the typed name */
 .cursor {
   margin-left: 2px;
-  animation: blink 0.7s steps(1) infinite; /* steps(1) = hard on/off blink */
+  animation: blink 0.7s steps(1) infinite; 
 }
 
 .profile-screen {
   width: 100%;
-  /* keep the rest of your existing rules */
 } 
 
-/* NEW: hides the cursor for half of each cycle */
 @keyframes blink {
   50% { opacity: 0; }
 }
 
 @media (max-width: 760px) {
   .profile-screen { padding: 3vh 4vw; justify-content: center; }
-  .profile-card { margin-top: 0; } /* FIXED: was .profile-panel, which doesn't exist */
+  .profile-card { margin-top: 0; } 
   .profile-nav-btn { padding: 6px 8px; font-size: 0.45rem; }
 }

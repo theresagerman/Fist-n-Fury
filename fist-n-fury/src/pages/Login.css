@@ -84,12 +84,19 @@
 }
 
 .login-card .login-link {
-  background: none;
+  background: transparent;
   border: none;
+  box-shadow: none;
   color: var(--slate);
   text-decoration: underline;
   font-size: 9px;
   margin-top: 0;
+  padding: 8px;
+}
+
+.login-card .login-link:hover:not(:disabled) {
+  background: transparent;
+  color: var(--mauve);
 }
 
 .login-error { font-size: 9px; color: var(--mauve); margin: 0; background: var(--sand); padding: 6px; }
@@ -113,4 +120,3 @@
   border: 3px solid var(--mist);
   cursor: pointer;
 }
-.login-continue:hover { background: var(--steel); }

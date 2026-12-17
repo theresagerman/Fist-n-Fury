@@ -20,7 +20,6 @@ const db = new sqlite3.Database(dbPath, (err) => {
   else console.log('Connected to SQLite database at:', dbPath);
 });
 
-// name, role, speed, attack, heavy attack, health, energy, ability name, ability description
 const characters = [
   ['Theresa', 'SPEED', 60, 40, 25, 35, 40, 'Dash Dodge', '20% chance to dodge an incoming attack'],
   ['Theo', 'TECHNICAL', 35, 30, 30, 30, 75, 'Overcharge', 'Special moves cost less energy'],
@@ -28,15 +27,13 @@ const characters = [
   ['Geo', 'TANK', 15, 35, 60, 70, 20, 'Iron Skin', 'Takes 15% less damage while blocking'],
 ];
 
-// Test accounts: [username, plain password]
+
 const seedUsers = [
   ['player1', 'player1pass'],
   ['player2', 'player2pass'],
 ];
 
-/* ---------------------------------------------------------
-   CREATE ALL TABLES (serialize = run one after another, in order)
---------------------------------------------------------- */
+
 db.serialize(() => {
   db.run(`CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
@@ -57,7 +54,6 @@ db.serialize(() => {
     ability_description TEXT
   )`);
 
-  // MATCHES (one row per finished game)
   db.run(`CREATE TABLE IF NOT EXISTS matches (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     player1_id TEXT NOT NULL,
@@ -68,7 +64,7 @@ db.serialize(() => {
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
 
-  // MATCH SETUP (the picks made in Character Select, before the fight starts)
+  
   db.run(`CREATE TABLE IF NOT EXISTS match_setup (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     player1_id TEXT NOT NULL,
@@ -79,7 +75,7 @@ db.serialize(() => {
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
 
-  // Fill the characters table (updates a fighter if the name already exists)
+
   characters.forEach((c) => {
     db.run(
       `INSERT INTO characters
@@ -106,9 +102,7 @@ db.serialize(() => {
   });
 });
 
-/* ---------------------------------------------------------
-   REGISTER
---------------------------------------------------------- */
+
 app.post('/api/register', async (req, res) => {
   const username = (req.body.username || '').trim();
   const { password } = req.body;
@@ -136,9 +130,7 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
-/* ---------------------------------------------------------
-   LOGIN (used twice for dual login: Player 1 and Player 2)
---------------------------------------------------------- */
+
 app.post('/api/login', (req, res) => {
   const { username, password } = req.body;
   if (!username || !password) {
@@ -155,9 +147,7 @@ app.post('/api/login', (req, res) => {
   });
 });
 
-/* ---------------------------------------------------------
-   GET ALL CHARACTERS
---------------------------------------------------------- */
+
 app.get('/api/characters', (req, res) => {
   db.all('SELECT * FROM characters', [], (err, rows) => {
     if (err) return res.status(500).json({ error: 'Database error' });
@@ -165,9 +155,7 @@ app.get('/api/characters', (req, res) => {
   });
 });
 
-/* ---------------------------------------------------------
-   SAVE THE CHARACTER PICKS (from Character Select)
---------------------------------------------------------- */
+
 app.post('/api/match-setup', (req, res) => {
   const { player1_id, player2_id, player1_character, player2_character, stage } = req.body;
 
